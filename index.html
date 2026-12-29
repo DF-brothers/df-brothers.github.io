@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DF Brothers - Montaggio e Riparazione Serramenti e Carpenteria</title>
+  <style>
+    :root {
+      --bordeaux: #6d0e0e;
+      --bordeaux-scuro: #4f0909;
+      --nero: #1e1e1e;
+      --grigio-chiaro: #f4f4f4;
+      --bianco: #ffffff;
+      --whatsapp: #25D366;
+      --telefono: #1d70b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--grigio-chiaro);
+      color: var(--nero);
+      line-height: 1.6;
+    }
+
+    /* Intestazione adattiva: finestra a sinistra, DF a destra */
+    header {
+      background-color: var(--bianco);
+      padding: 25px 40px;
+      border-bottom: 5px solid var(--bordeaux);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-logo {
+      height: 180px;
+      max-width: 47%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Sezione Principale */
+    .hero {
+      background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-scuro) 100%);
+      color: var(--bianco);
+      padding: 60px 25px;
+      text-align: center;
+    }
+
+    .hero p.label {
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 28px auto;
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .hero a.cta-btn {
+      display: inline-block;
+      background-color: var(--nero);
+      color: var(--bianco);
+      text-decoration: none;
+      padding: 16px 38px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .hero a.cta-btn:hover {
+      background-color: #333333;
+    }
+
+    /* Contenitore Principale */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 45px 25px;
+    }
+
+    /* Griglia Servizi */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .card {
+      background-color: var(--bianco);
+      padding: 30px;
+      border-radius: 8px;
+      border-top: 5px solid var(--bordeaux);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      color: var(--bordeaux);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      padding: 7px 0;
+      padding-left: 24px;
+      position: relative;
+      font-size: 1.12rem;
+    }
+
+    .card ul li::before {
+      content: "▪";
+      color: var(--bordeaux);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Punti di forza */
+    .strengths {
+      background-color: var(--bianco);
+      padding: 30px;
+      border-radius: 8px;
+      margin-bottom: 35px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .strength-item {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.08rem;
+    }
+
+    .strength-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background-color: var(--bordeaux);
+      color: var(--bianco);
+      border-radius: 50%;
+      font-size: 0.95rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Sezione Contatti */
+    .contacts-section {
+      background-color: var(--bianco);
+      padding: 35px 30px;
+      border-radius: 8px;
+      border-top: 5px solid var(--nero);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .contacts-title {
+      text-align: center;
+      background-color: var(--nero);
+      color: var(--bianco);
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      max-width: 280px;
+      margin: 0 auto 30px auto;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .contact-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 25px;
+      background-color: #fafafa;
+      text-align: center;
+    }
+
+    .contact-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--nero);
+      letter-spacing: 1px;
+    }
+
+    .contact-phone {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--bordeaux);
+      margin: 8px 0;
+    }
+
+    .contact-piva {
+      font-size: 0.95rem;
+      color: #555555;
+      margin-bottom: 18px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-contact {
+      flex: 1;
+      min-width: 125px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 6px;
+      color: var(--bianco);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-contact:hover {
+      opacity: 0.9;
+    }
+
+    .btn-call {
+      background-color: var(--telefono);
+    }
+
+    .btn-wa {
+      background-color: var(--whatsapp);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+      color: #666666;
+      margin-top: 10px;
+    }
+
+    /* Adattamento per tablet e smartphone */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 18px;
+      }
+      .header-logo {
+        height: 110px;
+      }
+      .hero {
+        padding: 45px 20px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero-sub {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-logo {
+        height: 95px;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <img src="logo%20finestra.jpeg" onerror="this.onerror=null;this.src='logo%20finestra.jpg';" alt="Logo Serramenti DF Brothers" class="header-logo">
+      <img src="logo%20DF.jpeg" onerror="this.onerror=null;this.src='logo%20DF.jpg';" alt="Logo DF Brothers" class="header-logo">
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="label">Servizio di:</p>
+    <h1>Montaggio &amp; Riparazione</h1>
+    <p class="hero-sub">Soluzioni professionali per serramenti e lavori di carpenteria su misura</p>
+    <a href="#contatti" class="cta-btn">Contattaci Ora</a>
+  </section>
+
+  <main class="container">
+
+    <div class="services-grid">
+      <div class="card">
+        <h2>Serramenti &amp; Infissi</h2>
+        <ul>
+          <li>Montaggio, sostituzione e riparazione serramenti</li>
+          <li>Porte interne</li>
+          <li>Zanzariere</li>
+          <li>Avvolgibili</li>
+          <li>Tende da sole, ecc.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Lavori di Carpenteria</h2>
+        <ul>
+          <li>Inferriate di sicurezza</li>
+          <li>Serrature</li>
+          <li>Cancelli</li>
+          <li>Portoncini</li>
+          <li>Ringhiere, ecc.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="strengths">
+      <div class="strength-item">
+        <span class="strength-badge">✓</span>
+        <span>Esperienza professionale ventennale</span>
+      </div>
+      <div class="strength-item">
+        <span class="strength-badge">✓</span>
+        <span>Prodotti certificati</span>
+      </div>
+      <div class="strength-item">
+        <span class="strength-badge">✓</span>
+        <span>Installazioni professionali</span>
+      </div>
+      <div class="strength-item">
+        <span class="strength-badge">✓</span>
+        <span>Massima disponibilità e serietà</span>
+      </div>
+    </div>
+
+    <section id="contatti" class="contacts-section">
+      <div class="contacts-title">Contattaci</div>
+      <div class="contacts-grid">
+
+        <div class="contact-card">
+          <div class="contact-name">CHRISTIAN</div>
+          <div class="contact-phone">347 7298 340</div>
+          <div class="contact-piva">P.IVA 13425710012</div>
+          <div class="btn-group">
+            <a href="tel:+393477298340" class="btn-contact btn-call">📞 Chiama</a>
+            <a href="https://wa.me" target="_blank" rel="noopener" class="btn-contact btn-wa">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-name">MASSIMO</div>
+          <div class="contact-phone">347 4312 003</div>
+          <div class="contact-piva">P.IVA 13425730010</div>
+          <div class="btn-group">
+            <a href="tel:+393474312003" class="btn-contact btn-call">📞 Chiama</a>
+            <a href="https://wa.me" target="_blank" rel="noopener" class="btn-contact btn-wa">💬 WhatsApp</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 DF Brothers - Montaggio e Riparazione Serramenti e Carpenteria
+  </footer>
+
+</body>
+</html>
